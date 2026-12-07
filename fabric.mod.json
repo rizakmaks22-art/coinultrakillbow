@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "coinbow_v2",
+  "version": "${version}",
+  "name": "Coin Bow V2",
+  "description": "ULTRAKILL-style coins for the bow.",
+  "authors": [],
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "coinbowv2.CoinBowMod"
+    ],
+    "client": [
+      "coinbowv2.CoinBowClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": ">=26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
