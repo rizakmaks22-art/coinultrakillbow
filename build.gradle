@@ -3,41 +3,14 @@ plugins {
     id 'maven-publish'
 }
 
+version = project.mod_version
+group = project.maven_group
+
 base {
     archivesName = project.archives_base_name
 }
 
 repositories {
-}
-
-loom {
-    splitEnvironmentSourceSets()
-
-    mods {
-        "coinbow_v2" {
-            sourceSet sourceSets.main
-            sourceSet sourceSets.client
-        }
-    }
-}
-
-sourceSets {
-    main {
-        java {
-            srcDir '.'
-            include 'CoinBowMod.java', 'CoinManager.java', 'TossCoinPayload.java'
-        }
-        resources {
-            srcDir '.'
-            include 'fabric.mod.json'
-        }
-    }
-    client {
-        java {
-            srcDir '.'
-            include 'CoinBowClient.java'
-        }
-    }
 }
 
 dependencies {
@@ -48,7 +21,6 @@ dependencies {
 
 processResources {
     inputs.property "version", project.version
-
     filesMatching("fabric.mod.json") {
         expand "version": inputs.properties.version
     }
