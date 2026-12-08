@@ -21,6 +21,25 @@ loom {
     }
 }
 
+sourceSets {
+    main {
+        java {
+            srcDir '.'
+            include 'CoinBowMod.java', 'CoinManager.java', 'TossCoinPayload.java'
+        }
+        resources {
+            srcDir '.'
+            include 'fabric.mod.json'
+        }
+    }
+    client {
+        java {
+            srcDir '.'
+            include 'CoinBowClient.java'
+        }
+    }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
